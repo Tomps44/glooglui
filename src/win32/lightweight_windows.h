@@ -1,8 +1,8 @@
 #pragma once
 
-// Targets Windows 7
-#define _WIN32_WINNT 0x0661
-#include <sdkddkver.h>
+// // Targets Windows 7
+// #define _WIN32_WINNT 0x0661
+// #include <sdkddkver.h>
 
 // Disables all the useless stuff in windows.h
 

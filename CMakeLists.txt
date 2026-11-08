@@ -10,6 +10,7 @@ set(CXX_EXTENSIONS OFF)
 
 set(CROSS_PLATFORM_CPP_FILES
     src/init.cpp
+    src/window.cpp
 )
 set(CROSS_PLATFORM_H_FILES 
     

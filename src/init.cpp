@@ -14,12 +14,14 @@ namespace wpx
         {
             .pfn_InitWindow              = Win32_InitWindow,
             .pfn_TerminateWindow         = Win32_TerminateWindow,
+            .pfn_WindowShouldClose       = Win32_WindowShouldClose,
 
+            .pfn_PollEvents              = Win32_PollEvents,
             .pfn_PollEvent               = Win32_PollEvent,
-            .pfn_WaitEvent               = Win32_WaitEvent,
+            // .pfn_WaitEvent               = Win32_WaitEvent,
 
             .pfn_Initialize              = Win32_Initialize,
-            .pfn_Terminate               = Win32_Terminate,
+            .pfn_Shutdown                = Win32_Shutdown,
         };
 
     #elif defined(WPX_PLATFORM_MACOS)
@@ -27,6 +29,7 @@ namespace wpx
         {
             .pfn_InitWindow              = Cocoa_InitWindow,
             .pfn_TerminateWindow         = Cocoa_TerminateWindow,
+            .pfn_WindowShouldClose       = Cocoa_WindowShouldClose,
 
             .pfn_PollEvent               = Cocoa_PollEvent,
             .pfn_WaitEvent               = Cocoa_WaitEvent,
@@ -44,6 +47,7 @@ namespace wpx
         {
             targetPlatformPFNs.pfn_InitWindow              = Wayland_InitWindow;
             targetPlatformPFNs.pfn_TerminateWindow         = Wayland_TerminateWindow;
+            targetPlatformPFNS.pfn_WindowShouldClose       = Wayland_WindowShouldClose,
 
             targetPlatformPFNs.pfn_PollEvent               = Wayland_PollEvent;
             targetPlatformPFNs.pfn_WaitEvent               = Wayland_WaitEvent;
@@ -55,6 +59,7 @@ namespace wpx
         {
             targetPlatformPFNs.pfn_InitWindow              = X11_InitWindow;
             targetPlatformPFNs.pfn_TerminateWindow         = X11_TerminateWindow;
+            targetPlatformPFNS.pfn_WindowShouldClose       = X11_WindowShouldClose,
 
             targetPlatformPFNs.pfn_PollEvent               = X11_PollEvent;
             targetPlatformPFNs.pfn_WaitEvent               = X11_WaitEvent;
@@ -68,7 +73,12 @@ namespace wpx
         g_Lib.pfns = targetPlatformPFNs;
 
 
-        g_Lib.pfns.pfn_Initialize();
+        return g_Lib.pfns.pfn_Initialize();
+    }
+
+    void Shutdown()
+    {
+        g_Lib.pfns.pfn_Shutdown();
     }
 
 } // namespace wpx

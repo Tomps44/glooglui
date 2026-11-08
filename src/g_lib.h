@@ -12,21 +12,24 @@ namespace wpx
 {
     struct Lib;
 
-    // The global state of the library, containing everything, and accessed by every file
+    // The global state of the library, containing everything, and accessed by every function
     extern Lib g_Lib;
 
 
 
     struct FnPointers
     {
-        bool (*pfn_InitWindow)(WindowID, uint32_t, uint32_t, const char* /*, const WindowSpecs&*/); // id, cwidth, cheight, title, specs 
-        void (*pfn_TerminateWindow)(WindowID); // id
+        bool (*pfn_InitWindow)(const WindowID, uint32_t, uint32_t, const char*, const WindowSpecs&); // id*, cwidth, cheight, title, specs 
+        void (*pfn_TerminateWindow)(const WindowID); // id
 
-        bool (*pfn_PollEvent)(Event*); // event
-        bool (*pfn_WaitEvent)(Event*); // event
+        bool (*pfn_WindowShouldClose)(const WindowID);
+
+        void (*pfn_PollEvents)();
+        bool (*pfn_PollEvent)(Event*); // event*
+        // bool (*pfn_WaitEvent)(Event*); // event*
 
         bool (*pfn_Initialize)();
-        void (*pfn_Terminate)();
+        void (*pfn_Shutdown)();
     };
 
 

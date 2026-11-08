@@ -2,6 +2,8 @@
 
 #include "./platform_defines.h"
 #include <vector>
+#include <unordered_map>
+#include <map>
 
 #if defined(WPX_PLATFORM_WIN32)
     #include "./win32/implementations.h"
@@ -13,13 +15,13 @@ namespace wpx
     {
         struct
         {
-            std::vector<Win32_WindowImpl> wnds;
-            std::vector<WindowID> freeWndIDs;
-        } handles;
-        Win32_Lib library{};
+            std::unordered_map<WindowID, Win32_WindowImpl> map;
+        } wnd;
+
+        Win32_Lib lib{};
     };
 
-    // ...typedef'd so that I don't have to use #ifdef _WIN32 in the global data
+    // ...typedef'd so that I don't have to use #ifdef WPX_PLATFORM_WIN32 in the global data
     typedef Win32_Impl Implementations;
 
 } // namespace wpx
